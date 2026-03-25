@@ -1,5 +1,5 @@
-x=int(input("Enter a number: "))
-for i in range(1,11):
+# x=int(input("Enter a number: "))
+# for i in range(1,11):
 #     print(x,"x",i,"=",x*i)
 
 # x=int(input("Enter a number: "))
@@ -82,13 +82,24 @@ for i in range(1,11):
 
 #     a=(input("add another number:(yes/no) "))      
 #ATM 
-with open("pin.txt","r") as f:
-    PIN=int(f.read())
-with open("pin.txt","r") as f:
-    balance=int(f.read())
-balance=10000
+try:
+    with open("pin.txt","r") as f:
+        PIN=int(f.read())
+except:
+    PIN=1234
+try:    
+    with open("balance.txt","r") as f:
+        balance=int(f.read())
+except:
+    balance=10000
 attempts=0
 transactions=[]
+try:
+    with open("transactions.txt","r") as f:
+        for line in f:            
+             transactions.append(line.strip())
+except:
+     pass
 while attempts<3:
     entered_pin=int(input("Enter your PIN: "))
 
@@ -103,14 +114,28 @@ while attempts<3:
                 amount=int(input("Enter the amount to withdraw: "))
                 if amount<=balance:
                     balance-=amount
-                    transactions.append(f"Withdrawn: {amount}")
+                    entry = f"Withdrawn: {amount}"
+
+                    transactions.append(entry)
+
+                    with open("transactions.txt", "a") as f:
+                        f.write(entry + "\n")
+                        with open("balance.txt","w") as f:
+                            f.write(str(balance))
                     print("Withdrawal successful. Your new balance is",balance  )
                 else:
                     print("Insufficient funds.")
             elif choice==3:
                 amount=int(input("Enter the amount to deposit: "))
                 balance+=amount
-                transactions.append(f"Deposited: {amount}")
+                entry = f"Diposited: {amount}"
+
+                transactions.append(entry)
+
+                with open("transactions.txt", "a") as f:
+                    f.write(entry + "\n")
+                    with open("balance.txt","w") as f:
+                            f.write(str(balance))
                 print("Deposit successful. Your new balance is",balance)
             elif choice==4:
                     print("\n Mini-Statement:")
